@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>A2OS - Apple II WebAssembly v1.0</title>
+<link rel="stylesheet" href="a2web-ui.css">
+</head>
+<body>
+<div id="app">
+	<header class="topbar">
+		<div class="brand">
+			<span class="logo"><span class="a2">A2</span><span class="os">OS</span></span>
+			<span class="sub">Apple //e · WebAssembly · v1.0</span>
+			<a class="gh-link" href="https://github.com/anomixer/a2os-pkgr" target="_blank" rel="noopener noreferrer" title="A2OS on GitHub" aria-label="A2OS on GitHub">
+				<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+			</a>
+		</div>
+		<div class="controls">
+			<button id="btnInfo" type="button" title="About A2OS and this package hardware (F1)">ℹ Info</button>
+			<button id="btnSave" type="button" title="Save state to &lt;packagename&gt;.sav (F2)">💾 Save</button>
+			<button id="btnLoad" type="button" title="Load state from a .sav file (F3)">📂 Load</button>
+			<button id="btnMute" type="button" title="Mute / unmute audio (F4)">🔊 Sound</button>
+			<button id="btnWarp" type="button" title="CPU speed 1MHz / 2MHz / 4MHz (F9)">⏩ Speed 1MHz</button>
+			<button id="btnPause" type="button" title="Pause / resume (F10)">⏸ Pause</button>
+			<button id="btnReset" type="button" title="Warm reset Apple II (F11)">↺ Reset</button>
+			<button id="btnReboot" type="button" title="Cold reboot (F12)">↻ Reboot</button>
+			<button id="btnTheme" type="button" title="Toggle light/dark theme" aria-pressed="false">🌙 Dark</button>
+		</div>
+		<input id="savInput" type="file" accept=".sav,application/octet-stream" style="display:none">
+	</header>
+
+	<section class="media-panel" id="mediaPanel" aria-label="Machine media setup">
+		<div class="media-head">
+			<div class="media-heading">
+				<span class="media-title">MEDIA</span>
+				<span class="media-sub" id="mediaSub">Choose an Apple //e (Enhanced) ROM set and optional disk images, then boot.</span>
+			</div>
+			<button id="btnBoot" class="btn primary" type="button" disabled title="Mount the selected media and boot the machine">▶ Boot</button>
+		</div>
+		<div class="media-grid">
+			<div class="media-card">
+				<div class="card-label">ROM SET <span id="romStatus" class="card-status">0 / 4 required</span></div>
+				<div class="media-tools">
+					<button id="btnChooseRoms" class="btn" type="button" title="Pick Apple II ROM files (multiple selection)">Choose ROM files…</button>
+					<span class="media-hint" id="romHint">Keep the standard filenames: diskII.rom · 342-0303.rom · 342-0304.rom · 342-0265.rom; optional 342-0270.rom.</span>
+				</div>
+				<input id="romInput" class="file-input" type="file" multiple accept=".rom">
+				<div id="romList" class="file-list" aria-live="polite"></div>
+				<div id="romMessage" class="media-message"></div>
+			</div>
+			<div class="media-card">
+				<div class="card-label">DISK IMAGES <span class="card-status">slot 7 hard disk · slot 6 floppy</span></div>
+				<div class="disk-row">
+					<span class="disk-label">Hard disk <small>slot 7</small></span>
+					<span id="hdName" class="disk-name">None — optional</span>
+					<button id="btnChooseHd" class="btn tiny" type="button" title="Pick a ProDOS hard-disk image">Choose…</button>
+					<button id="btnClearHd" class="btn tiny" type="button" disabled title="Unmount the hard-disk image">Clear</button>
+					<input id="hdInput" class="file-input" type="file" accept=".hdv,.po,.2mg,.dsk,.do,.nib">
+				</div>
+				<div class="disk-row">
+					<span class="disk-label">Floppy 1 <small>drive 1</small></span>
+					<span id="floppy1Name" class="disk-name">None — optional</span>
+					<button id="btnChooseFloppy1" class="btn tiny" type="button" title="Pick a .dsk/.do/.po/.nib floppy image">Choose…</button>
+					<button id="btnClearFloppy1" class="btn tiny" type="button" disabled title="Unmount floppy drive 1">Clear</button>
+					<input id="floppy1Input" class="file-input" type="file" accept=".dsk,.do,.po,.nib">
+				</div>
+				<div class="disk-row">
+					<span class="disk-label">Floppy 2 <small>drive 2</small></span>
+					<span id="floppy2Name" class="disk-name">None — optional</span>
+					<button id="btnChooseFloppy2" class="btn tiny" type="button" title="Pick a .dsk/.do/.po/.nib floppy image">Choose…</button>
+					<button id="btnClearFloppy2" class="btn tiny" type="button" disabled title="Unmount floppy drive 2">Clear</button>
+					<input id="floppy2Input" class="file-input" type="file" accept=".dsk,.do,.po,.nib">
+				</div>
+				<div id="diskMessage" class="media-message"></div>
+			</div>
+		</div>
+		<div class="media-note" id="mediaNote">Apple //e (Enhanced) · 64 KB aux · VERA slot 2 · AppleMouse II slot 5 · No-Slot Clock. Media stays in browser memory; reload the page to change it after boot.</div>
+	</section>
+
+	<main class="stage" id="stage">
+		<section class="monitor apple-monitor" id="applePanel" style="--screen-w: 700px">
+			<div class="monitor-head">
+				<span class="tag"><i></i>APPLE //E (ENHANCED)</span>
+				<span class="meta" id="appleMeta">Reinette · 280×192 · 2.5×</span>
+			</div>
+			<div class="monitor-bezel">
+				<div class="screen"><canvas id="appleCanvas" width="560" height="384" aria-label="Apple II screen"></canvas></div>
+				<div class="size-row" role="group" aria-label="Apple II display size">
+					<span class="size-label">SIZE</span>
+					<button class="btn tiny size-btn" type="button" data-apple-zoom="1">1x</button>
+					<button class="btn tiny size-btn" type="button" data-apple-zoom="1.5">1.5x</button>
+					<button class="btn tiny size-btn" type="button" data-apple-zoom="2">2x</button>
+					<button class="btn tiny size-btn active" type="button" data-apple-zoom="2.5">2.5x</button>
+					<button class="btn tiny size-btn" type="button" data-apple-zoom="3">3x</button>
+				</div>
+			</div>
+		</section>
+
+		<section class="monitor vera-monitor" id="veraPanel" style="--screen-w: 640px">
+			<div class="monitor-head vera-head">
+				<span class="tag"><i></i><span id="veraTag">A2VERA · VERA</span></span>
+				<span id="status" class="status"><span class="dot"></span><span id="statusText">Waiting for boot…</span></span>
+				<span class="meta" id="veraMeta">640×480 · PSG + PCM + YM2151</span>
+			</div>
+			<div class="monitor-bezel">
+				<div class="screen"><canvas id="veraCanvas" width="640" height="480" aria-label="VERA screen"></canvas></div>
+				<div class="size-row" role="group" aria-label="VERA display size">
+					<span class="size-label">SIZE</span>
+					<button class="btn tiny size-btn" type="button" data-vera-size="320">320×240</button>
+					<button class="btn tiny size-btn active" type="button" data-vera-size="640">640×480</button>
+					<button id="btnVeraFull2" class="btn tiny size-btn" type="button" title="VERA fullscreen (Esc exits)">⛶ Fullscreen</button>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer class="helpbar">
+		<span class="keys" id="runKeys">
+			<span class="run-label" id="runLabel">MEDIA:</span>
+			<span id="bootHint">Choose ROMs and disks above, then <kbd>Boot</kbd>.</span>
+			<span id="veraMouseHint">Mouse over VERA controls.</span>
+		</span>
+		<span class="keys" id="a2Hotkeys">
+			<span class="run-label">A2OS:</span>
+			<span><kbd>F1</kbd> / <kbd>F2</kbd> / <kbd>F3</kbd> / <kbd>F4</kbd> / <kbd>F9</kbd> / <kbd>F10</kbd> / <kbd>F11</kbd> / <kbd>F12</kbd> Info/Save/Load/Sound/Speed/Pause/Reset/Reboot</span>
+		</span>
+	</footer>
+
+	<div class="info-modal" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle" hidden>
+		<div class="info-dialog">
+			<div class="info-head">
+				<div>
+					<span class="eyebrow">ABOUT</span>
+					<h2 id="infoModalTitle">About A2OS</h2>
+				</div>
+				<button class="btn compact info-close" id="infoModalClose" type="button" title="Close info (Esc)" aria-label="Close info">× Close</button>
+			</div>
+			<div class="info-body" id="infoModalBody"></div>
+		</div>
+	</div>
+</div>
+
+<div id="loadingOverlay">
+	<div class="load-logo"><span class="a2">A2</span><span class="os">OS</span></div>
+	<div class="load-sub">Apple //e · WebAssembly</div>
+	<div class="load-bar"><i></i></div>
+	<div class="load-status" id="loadStatus">Loading a2web.js + a2web.wasm…</div>
+	<div class="load-tip">Serve this folder over HTTP, then choose an Apple //e (Enhanced) ROM set and optional disk images and press Boot.<br>Audio starts after the first click or key (browser autoplay policy).</div>
+</div>
+
+<div id="errorOverlay" class="hidden">
+	<div class="error-title">Unable to start A2OS</div>
+	<div class="error-body" id="errorBody"></div>
+	<div class="load-status">Check that a2web.js and a2web.wasm sit beside index.html and are served over HTTP.</div>
+</div>
+
+<script src="a2web.js"></script>
+<script src="a2web-ui.js"></script>
+</body>
+</html>

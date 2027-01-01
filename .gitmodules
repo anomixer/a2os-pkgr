@@ -1,0 +1,4 @@
+[submodule "third_party/a2emu-vera"]
+	path = third_party/a2emu-vera
+	url = https://github.com/anomixer/a2emu-vera.git
+	branch = feature/slot1-ssc

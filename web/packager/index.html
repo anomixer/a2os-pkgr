@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>A2OS-PKGR v1.0</title>
+<link rel="stylesheet" href="../a2web-ui.css?v=20270101">
+<link rel="stylesheet" href="packager.css?v=20270101">
+</head>
+<body>
+<div id="app">
+	<header class="topbar packager-topbar">
+		<div class="brand">
+			<span class="logo"><span class="a2">A2</span><span class="os">OS</span></span>
+			<span class="packager-badge">PKGR</span>
+			<span class="sub">All-in-one Apple II Emulator+Disk Image Package Builder · v1.0</span>
+			<a class="gh-link" href="https://github.com/anomixer/a2os-pkgr" target="_blank" rel="noopener noreferrer" title="A2OS on GitHub" aria-label="A2OS on GitHub">
+				<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+			</a>
+		</div>
+		<div class="packager-actions">
+			<button id="btnInfo" class="btn" type="button" title="About A2OS-PKGR (F1)">&#8505; Info</button>
+			<button id="btnTheme" class="btn" type="button" title="Toggle light/dark theme" aria-pressed="false">🌙 Dark</button>
+		</div>
+	</header>
+
+	<main class="packager-layout">
+		<div class="packager-form">
+			<section class="packager-card" id="hardwareCard">
+				<div class="card-head">
+					<span class="step">01</span>
+					<div class="card-head-text">
+						<h2>Hardware</h2>
+						<p class="card-desc">Choose a preset, Apple II model and memory configuration.</p>
+					</div>
+				</div>
+				<div class="field">
+					<label class="field-label" for="presetSelect">Preset</label>
+					<select id="presetSelect" aria-describedby="presetHint">
+						<option value="custom">Customize — IIe · VERA slot 2 · Mockingboard slot 4 · Mouse slot 5</option>
+						<option value="a2">Sample A2 Title — Ultima V example · Mockingboard slots 4+5</option>
+						<option value="a2vidhd">Sample A2 VidHD Title — Total Replay example · VidHD slot 3 · SNES MAX slot 1 · Mockingboard slot 4 · Mouse slot 5</option>
+						<option value="a2cpm">Sample A2 CP/M Title — CP/M + ZORK example · Z80 slot 2 · slot 4 none · slot 5 none</option>
+						<option value="a2vera">Sample A2VERA Title — BEVERAGE example · VERA slot 2 · slot 4 none · Mouse slot 5</option>
+					</select>
+					<p class="field-hint" id="presetHint"></p>
+				</div>
+				<div class="field">
+					<span class="field-label" id="modelLabel">Model</span>
+					<div class="choice-grid cols-3" role="radiogroup" aria-labelledby="modelLabel">
+						<label class="choice">
+							<input type="radio" name="model" value="ii+">
+							<span class="choice-body"><strong>Apple ][+</strong><small>6502 · appleII+.rom</small></span>
+						</label>
+						<label class="choice">
+							<input type="radio" name="model" value="iie">
+							<span class="choice-body"><strong>Apple //e</strong><small>Unenhanced · 6502 · 342-013x</small></span>
+						</label>
+						<label class="choice">
+							<input type="radio" name="model" value="iiee" checked>
+							<span class="choice-body"><strong>Apple //e (Enhanced)</strong><small>65C02 · 342-030x</small></span>
+						</label>
+					</div>
+				</div>
+				<div class="field">
+					<label class="field-label" for="memorySelect">Memory</label>
+					<select id="memorySelect" aria-describedby="memoryHint"></select>
+					<p class="field-hint" id="memoryHint"></p>
+				</div>
+				<div class="chips" id="hardwareChips" aria-live="polite">
+					<span class="chip"><i>CPU</i><b id="chipCpu"></b></span>
+					<span class="chip"><i>Memory</i><b id="chipMemory"></b></span>
+					<span class="chip"><i>Aux</i><b id="chipAux"></b></span>
+					<span class="chip"><i>ROM set</i><b id="chipRoms"></b></span>
+				</div>
+			</section>
+
+			<section class="packager-card" id="slotsCard">
+				<div class="card-head">
+					<span class="step">02</span>
+					<div class="card-head-text">
+						<h2>Slot Configuration</h2>
+						<p class="card-desc">Assign the cards supported by a2emu-vera. VERA can live in slot 2 or slot 4, never both; SNES MAX can live in slot 1 or slot 4, never both. VidHD lives in slot 3; the Z-80 SoftCard can live in slot 2 or slot 4, never both.</p>
+					</div>
+				</div>
+				<div class="slot-list">
+					<div class="slot-item" id="slot1Item" data-slot="1">
+						<div class="slot-head">
+							<span class="slot-badge">SLOT 1</span>
+							<span class="slot-name">Expansion slot 1</span>
+							<select id="slot1Card" aria-label="Slot 1 card"></select>
+						</div>
+						<div class="slot-details" id="slot1Details">
+							<div id="slot1Hint" class="inline-note hidden"></div>
+						</div>
+					</div>
+
+					<div class="slot-item" id="slot2Item" data-slot="2">
+						<div class="slot-head">
+							<span class="slot-badge">SLOT 2</span>
+							<span class="slot-name">Expansion slot 2</span>
+							<select id="slot2Card" aria-label="Slot 2 card"></select>
+						</div>
+						<div class="slot-details" id="slot2Details">
+							<div id="slot2Hint" class="inline-note hidden"></div>
+							<div id="veraDetails" class="subpanel vera-subpanel" hidden>
+								<div class="subpanel-head">
+									<span class="subpanel-title">A2VERA CARD OPTIONS</span>
+									<span class="subpanel-tag">slot <span id="veraSlotLabel">2</span></span>
+								</div>
+								<div class="field">
+									<span class="field-label" id="ymLabel">YM2151</span>
+									<div class="choice-grid cols-2 compact" role="radiogroup" aria-labelledby="ymLabel">
+										<label class="choice">
+											<input type="radio" name="veraYm" value="on" id="ymOn" checked>
+											<span class="choice-body"><strong>Enable</strong><small>/DEVICE SELECT $C0n0/$C0n1</small></span>
+										</label>
+										<label class="choice">
+											<input type="radio" name="veraYm" value="off" id="ymOff">
+											<span class="choice-body"><strong>Disable</strong><small>no YM2151 audio</small></span>
+										</label>
+									</div>
+									<p class="inline-note hidden" id="veraYmNote"></p>
+								</div>
+								<div class="asset-row">
+									<div class="asset-head">
+										<span class="asset-label">SDCard Image</span>
+										<span class="asset-hint">raw image · ≥ 512 KB</span>
+									</div>
+									<span class="asset-name" id="sdcardName">None — optional</span>
+									<div class="asset-actions">
+										<button class="btn compact" id="btnChooseSdcard" type="button">Choose…</button>
+										<button class="btn compact" id="btnClearSdcard" type="button" disabled>Clear</button>
+									</div>
+									<input class="file-input" id="sdcardInput" type="file" accept=".img,.bin,.iso,.raw,.dsk,.po">
+									<div class="field-msg" id="sdcardMessage"></div>
+								</div>
+								<details class="advanced-box">
+									<summary>Advanced VERA options</summary>
+									<div class="field-row">
+										<div class="field">
+											<label class="field-label" for="veraBoard">Board</label>
+											<select id="veraBoard">
+												<option value="a2vera">A2VERA (default)</option>
+												<option value="rbl">RBL-A2 — VERA + 256K Slinky</option>
+												<option value="veraqd">VERAQD — QuickDraw board</option>
+											</select>
+										</div>
+										<div class="field">
+											<label class="field-label" for="veraRenderer">Renderer</label>
+											<select id="veraRenderer">
+												<option value="auto">Auto (default)</option>
+												<option value="exact">Exact</option>
+												<option value="fast">Fast</option>
+											</select>
+										</div>
+									</div>
+									<div class="field">
+										<span class="field-label" id="veraIrqLabel">IRQ</span>
+										<div class="choice-grid cols-2 compact" role="radiogroup" aria-labelledby="veraIrqLabel">
+											<label class="choice">
+												<input type="radio" name="veraIrq" value="on" id="irqOn" checked>
+												<span class="choice-body"><strong>Enable</strong><small>/IRQ wired to the VERA</small></span>
+											</label>
+											<label class="choice">
+												<input type="radio" name="veraIrq" value="off" id="irqOff">
+												<span class="choice-body"><strong>Disable</strong><small>polled fallback only</small></span>
+											</label>
+										</div>
+									</div>
+								</details>
+							</div>
+						</div>
+					</div>
+
+					<div class="slot-item" id="slot3Item" data-slot="3">
+						<div class="slot-head">
+							<span class="slot-badge">SLOT 3</span>
+							<span class="slot-name">Expansion slot 3</span>
+							<select id="slot3Card" aria-label="Slot 3 card"></select>
+						</div>
+						<div class="slot-details" id="slot3Details">
+							<div id="slot3Hint" class="inline-note hidden"></div>
+						</div>
+					</div>
+
+					<div class="slot-item" id="slot4Item" data-slot="4">
+						<div class="slot-head">
+							<span class="slot-badge">SLOT 4</span>
+							<span class="slot-name">Expansion slot 4</span>
+							<select id="slot4Card" aria-label="Slot 4 card"></select>
+						</div>
+						<div class="slot-details" id="slot4Details">
+							<div id="slot4Hint" class="inline-note hidden"></div>
+						</div>
+					</div>
+
+					<div class="slot-item" id="slot5Item" data-slot="5">
+						<div class="slot-head">
+							<span class="slot-badge">SLOT 5</span>
+							<span class="slot-name">Expansion slot 5</span>
+							<select id="slot5Card" aria-label="Slot 5 card"></select>
+						</div>
+					</div>
+
+					<div class="slot-item" id="slot6Item" data-slot="6">
+						<div class="slot-head">
+							<span class="slot-badge">SLOT 6</span>
+							<span class="slot-name">Expansion slot 6</span>
+							<select id="slot6Card" aria-label="Slot 6 card"></select>
+						</div>
+						<div class="slot-details" id="slot6Details">
+							<div id="diskDetails" class="subpanel disk-subpanel" hidden>
+								<div class="subpanel-head">
+									<span class="subpanel-title">DISK II</span>
+									<span class="subpanel-tag">slot 6 · drives D1 / D2</span>
+								</div>
+								<div class="asset-row">
+									<div class="asset-head">
+										<span class="asset-label">Floppy Image D1</span>
+										<span class="asset-hint">.dsk/.do/.po 143,360 B · .nib 232,960 B</span>
+									</div>
+									<span class="asset-name" id="floppy1Name">None — optional</span>
+									<div class="asset-actions">
+										<button class="btn compact" id="btnChooseFloppy1" type="button">Choose…</button>
+										<button class="btn compact" id="btnClearFloppy1" type="button" disabled>Clear</button>
+									</div>
+									<input class="file-input" id="floppy1Input" type="file" accept=".dsk,.do,.po,.nib">
+									<div class="field-msg" id="floppy1Message"></div>
+								</div>
+								<div class="asset-row">
+									<div class="asset-head">
+										<span class="asset-label">Floppy Image D2</span>
+										<span class="asset-hint">.dsk/.do/.po 143,360 B · .nib 232,960 B</span>
+									</div>
+									<span class="asset-name" id="floppy2Name">None — optional</span>
+									<div class="asset-actions">
+										<button class="btn compact" id="btnChooseFloppy2" type="button">Choose…</button>
+										<button class="btn compact" id="btnClearFloppy2" type="button" disabled>Clear</button>
+									</div>
+									<input class="file-input" id="floppy2Input" type="file" accept=".dsk,.do,.po,.nib">
+									<div class="field-msg" id="floppy2Message"></div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="slot-item" id="slot7Item" data-slot="7">
+						<div class="slot-head">
+							<span class="slot-badge">SLOT 7</span>
+							<span class="slot-name">Expansion slot 7</span>
+							<select id="slot7Card" aria-label="Slot 7 card"></select>
+						</div>
+						<div class="slot-details" id="slot7Details">
+							<div id="hdDetails" class="subpanel hd-subpanel" hidden>
+								<div class="subpanel-head">
+									<span class="subpanel-title">HARD DISK CONTROLLER</span>
+									<span class="subpanel-tag">slot 7 · drives D1 / D2</span>
+								</div>
+								<div class="asset-row">
+									<div class="asset-head">
+										<span class="asset-label">Hard Disk Image D1</span>
+										<span class="asset-hint">.hdv/.po/.2mg · 1 B–32 MB</span>
+									</div>
+									<span class="asset-name" id="hdName">None — optional</span>
+									<div class="asset-actions">
+										<button class="btn compact" id="btnChooseHd" type="button">Choose…</button>
+										<button class="btn compact" id="btnClearHd" type="button" disabled>Clear</button>
+									</div>
+									<input class="file-input" id="hdInput" type="file" accept=".hdv,.po,.2mg">
+									<div class="field-msg" id="hdMessage"></div>
+								</div>
+								<div class="asset-row">
+									<div class="asset-head">
+										<span class="asset-label">Hard Disk Image D2</span>
+										<span class="asset-hint">optional second drive · .hdv/.po/.2mg</span>
+									</div>
+									<span class="asset-name" id="hd2Name">None — optional</span>
+									<div class="asset-actions">
+										<button class="btn compact" id="btnChooseHd2" type="button">Choose…</button>
+										<button class="btn compact" id="btnClearHd2" type="button" disabled>Clear</button>
+									</div>
+									<input class="file-input" id="hd2Input" type="file" accept=".hdv,.po,.2mg">
+									<div class="field-msg" id="hd2Message"></div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="packager-card" id="packageCard">
+				<div class="card-head">
+					<span class="step">03</span>
+					<div class="card-head-text">
+						<h2>Package Creation Options</h2>
+						<p class="card-desc">Set identity, SDL variant and the files the package should create.</p>
+					</div>
+				</div>
+				<div class="field-row">
+					<div class="field">
+						<label class="field-label" for="packageName">Package name</label>
+						<input id="packageName" type="text" maxlength="80" autocomplete="off" spellcheck="false">
+					</div>
+					<div class="field">
+						<label class="field-label" for="packageVersion">Version</label>
+						<input id="packageVersion" type="text" maxlength="32" autocomplete="off" spellcheck="false">
+					</div>
+				</div>
+				<div class="field">
+					<label class="field-label" for="packageHotkey">Hotkey Description of the title (optional)</label>
+					<input id="packageHotkey" type="text" maxlength="120" autocomplete="off" spellcheck="false" placeholder="e.g. Arrows/WASD Select, Enter Launch, T Theme">
+					<p class="field-hint">Describe the title's hotkeys; shown bottom-left in packaged runtimes as <strong>Running &lt;package name&gt; Hotkey: &lt;text&gt;</strong>; leave blank to show just <strong>Running &lt;package name&gt;</strong>.</p>
+				</div>
+				<div class="field">
+					<span class="field-label" id="sdlLabel">SDL version</span>
+					<div class="choice-grid cols-2" role="radiogroup" aria-labelledby="sdlLabel">
+						<label class="choice">
+							<input type="radio" name="sdlVersion" value="v2" checked>
+							<span class="choice-body"><strong>SDL2</strong><small>Current a2emu-vera build</small></span>
+						</label>
+						<label class="choice">
+							<input type="radio" name="sdlVersion" value="v3">
+							<span class="choice-body"><strong>SDL3</strong><small>Experimental · backend pending</small></span>
+						</label>
+					</div>
+				</div>
+				<div class="field">
+					<span class="field-label" id="rendererLabel">Web renderer</span>
+					<div class="choice-grid cols-2" role="radiogroup" aria-labelledby="rendererLabel">
+						<label class="choice">
+							<input type="radio" name="renderer" value="canvas2d" checked>
+							<span class="choice-body"><strong>Canvas2D</strong><small>Current frontend renderer</small></span>
+						</label>
+						<label class="choice disabled" title="WebGL is not wired in this build">
+							<input type="radio" name="renderer" value="webgl" disabled>
+							<span class="choice-body"><strong>WebGL</strong><small>Not available — leave off</small></span>
+						</label>
+					</div>
+					<p class="field-hint">WebGL is intentionally not offered as a build option: the current VERA renderer is Canvas2D + a CPU framebuffer. WebGL would add compatibility risk without shrinking the wasm.</p>
+				</div>
+				<div class="field">
+					<span class="field-label" id="createFileLabel">Create File</span>
+					<div class="check-grid cols-4" id="createFileGrid" role="group" aria-labelledby="createFileLabel">
+						<label class="check">
+							<input type="checkbox" id="chkGif">
+							<span class="check-body"><strong>GIF</strong><small>Template or custom cover</small></span>
+						</label>
+						<label class="check">
+							<input type="checkbox" id="chkPng">
+							<span class="check-body"><strong>PNG</strong><small>Template or custom cover</small></span>
+						</label>
+						<label class="check">
+							<input type="checkbox" id="chkHtml" checked>
+							<span class="check-body"><strong>HTML</strong><small>Custom shell optional</small></span>
+						</label>
+						<label class="check">
+							<input type="checkbox" id="chkZip" checked>
+							<span class="check-body"><strong>ZIP</strong><small>Recipe + assets bundle</small></span>
+						</label>
+					</div>
+				</div>
+
+				<div class="upload-card" id="gifFields" hidden>
+					<div class="upload-head">
+						<span class="upload-title">GIF File</span>
+						<span class="upload-hint">custom static or animated GIF cover (optional; built-in template used otherwise)</span>
+					</div>
+					<div class="upload-main">
+						<div class="preview-box"><img id="gifPreview" alt="GIF preview" title="Click to enlarge GIF preview" role="button" tabindex="0" aria-label="Enlarge GIF preview" hidden></div>
+						<div class="upload-info">
+							<span class="asset-name" id="gifName">Built-in GIF template</span>
+							<span class="asset-meta" id="gifMeta"></span>
+						</div>
+						<div class="asset-actions">
+							<button class="btn compact" id="btnChooseGif" type="button">Choose GIF…</button>
+							<button class="btn compact" id="btnClearGif" type="button" disabled>Clear</button>
+						</div>
+						<input class="file-input" id="gifInput" type="file" accept=".gif,image/gif">
+					</div>
+					<div class="field-msg" id="gifMessage"></div>
+				</div>
+
+				<div class="upload-card" id="pngFields" hidden>
+					<div class="upload-head">
+						<span class="upload-title">PNG File</span>
+						<span class="upload-hint">custom PNG cover image (optional; built-in template used otherwise)</span>
+					</div>
+					<div class="upload-main">
+						<div class="preview-box"><img id="pngPreview" alt="PNG preview" title="Click to enlarge PNG preview" role="button" tabindex="0" aria-label="Enlarge PNG preview" hidden></div>
+						<div class="upload-info">
+							<span class="asset-name" id="pngName">Built-in PNG template</span>
+							<span class="asset-meta" id="pngMeta"></span>
+						</div>
+						<div class="asset-actions">
+							<button class="btn compact" id="btnChoosePng" type="button">Choose PNG…</button>
+							<button class="btn compact" id="btnClearPng" type="button" disabled>Clear</button>
+						</div>
+						<input class="file-input" id="pngInput" type="file" accept=".png,image/png">
+					</div>
+					<div class="field-msg" id="pngMessage"></div>
+				</div>
+
+				<div class="upload-card" id="htmlFields" hidden>
+					<div class="upload-head">
+						<span class="upload-title">HTML Template</span>
+						<span class="upload-hint">optional custom HTML shell</span>
+					</div>
+					<div class="upload-main">
+						<div class="upload-info">
+							<span class="asset-name" id="htmlName">Default A2OS shell</span>
+							<span class="asset-meta" id="htmlMeta"></span>
+						</div>
+						<div class="asset-actions">
+							<button class="btn compact" id="btnChooseHtml" type="button">Choose HTML…</button>
+							<button class="btn compact" id="btnClearHtml" type="button" disabled>Clear</button>
+						</div>
+						<input class="file-input" id="htmlInput" type="file" accept=".html,.htm,text/html">
+					</div>
+					<div class="field-msg" id="htmlMessage"></div>
+				</div>
+
+				<div class="upload-card" id="zipFields">
+					<div class="upload-head">
+						<span class="upload-title">ZIP Archive</span>
+						<span class="upload-hint">manifest + README + selected assets</span>
+					</div>
+					<div class="field-row">
+						<label class="switch-row">
+							<input type="checkbox" id="chkEmbedAssets" checked>
+							<span><strong>Embed selected files in ZIP</strong><small>SDCard, floppies, hard disk, GIF/PNG/HTML template</small></span>
+						</label>
+						<div class="field">
+							<label class="field-label" for="zipCompression">Compression</label>
+							<select id="zipCompression">
+								<option value="deflate">Deflate (recommended)</option>
+								<option value="store">Store — fast, no compression</option>
+							</select>
+						</div>
+					</div>
+				</div>
+
+				<details class="advanced-box" id="packageAdvanced">
+					<summary>Advanced package options</summary>
+					<div class="field-row">
+						<div class="field">
+							<label class="field-label" for="defaultSpeed">Default CPU speed</label>
+							<select id="defaultSpeed">
+								<option value="1">1 MHz (1.02 MHz real)</option>
+								<option value="2">2 MHz</option>
+								<option value="4">4 MHz</option>
+							</select>
+						</div>
+					</div>
+				</details>
+			</section>
+		</div>
+
+		<aside class="packager-sidebar">
+			<div class="form-errors hidden" id="formErrors" role="alert">
+				<strong>Needs attention</strong>
+				<ul id="formErrorsList"></ul>
+			</div>
+			<section class="packager-card summary-card">
+				<div class="card-head compact">
+					<div><span class="eyebrow">SUMMARY</span><h2>Package preview</h2></div>
+					<span class="status-pill" id="summaryStatus">Ready</span>
+				</div>
+				<dl class="summary-grid">
+					<div><dt>Package</dt><dd id="sumName"></dd></div>
+					<div><dt>Version</dt><dd id="sumVersion"></dd></div>
+					<div><dt>Preset</dt><dd id="sumPreset"></dd></div>
+					<div><dt>Model</dt><dd id="sumModel"></dd></div>
+					<div><dt>Memory</dt><dd id="sumMemory"></dd></div>
+					<div><dt>CPU</dt><dd id="sumCpu"></dd></div>
+					<div><dt>SDL</dt><dd id="sumSdl"></dd></div>
+					<div><dt>Speed</dt><dd id="sumSpeed"></dd></div>
+				</dl>
+				<div class="summary-block">
+					<h3>Output targets</h3>
+					<div id="sumOutputs" class="tag-row"></div>
+				</div>
+				<div class="summary-block">
+					<h3>Slot configuration</h3>
+					<div id="sumSlots" class="sum-slots"></div>
+				</div>
+				<div class="summary-block">
+					<h3>Files</h3>
+					<div id="sumFiles" class="sum-files"></div>
+				</div>
+				<div class="summary-block">
+					<h3>Notes</h3>
+					<ul id="sumHints" class="hint-list"></ul>
+				</div>
+			</section>
+			<section class="packager-card result-card hidden" id="resultCard" aria-live="polite">
+				<div class="card-head compact">
+					<div><span class="eyebrow">RESULT</span><h2 id="resultTitle">Package ready</h2></div>
+					<span class="result-badge" id="resultBadge">✓</span>
+				</div>
+				<p class="result-summary" id="resultSummary"></p>
+				<div class="result-files" id="resultFiles"></div>
+			</section>
+		</aside>
+	</main>
+
+	<footer class="packager-footer">
+		<div class="footer-info">
+			<span class="footer-status" id="packagerStatus" role="status" aria-live="polite">Ready to create package.</span>
+			<span class="footer-sub">Create Package builds runnable HTML/ZIP packages from the custom runtime (run node scripts/build-web.mjs --profile custom first), plus built-in or custom GIF/PNG + HTML polyglots.</span>
+		</div>
+		<div class="footer-actions">
+			<button id="btnCreate" class="btn primary" type="button">Create Package</button>
+			<button id="btnRestart" class="btn" type="button">↻ Restart</button>
+		</div>
+	</footer>
+
+<div class="image-zoom" id="imageZoom" role="dialog" aria-modal="true" aria-labelledby="imageZoomTitle" hidden>
+	<div class="image-zoom-dialog">
+		<div class="image-zoom-head">
+			<span class="image-zoom-title" id="imageZoomTitle">Built-in template</span>
+			<button class="btn compact image-zoom-close" id="imageZoomClose" type="button" title="Close enlarged preview" aria-label="Close enlarged preview">× Close</button>
+		</div>
+		<div class="image-zoom-stage"><img id="imageZoomImg" alt=""></div>
+		<div class="image-zoom-meta" id="imageZoomMeta"></div>
+	</div>
+</div>
+
+<div class="image-zoom result-viewer" id="resultViewer" role="dialog" aria-modal="true" aria-labelledby="resultViewerTitle" hidden>
+	<div class="image-zoom-dialog result-viewer-dialog">
+		<div class="image-zoom-head">
+			<span class="image-zoom-title" id="resultViewerTitle">Package output</span>
+			<button class="btn compact image-zoom-close" id="resultViewerClose" type="button" title="Close package viewer" aria-label="Close package viewer">× Close</button>
+		</div>
+		<div class="result-viewer-body" id="resultViewerBody"></div>
+		<div class="image-zoom-meta" id="resultViewerMeta"></div>
+	</div>
+</div>
+
+<div class="info-modal" id="packagerInfoModal" role="dialog" aria-modal="true" aria-labelledby="packagerInfoTitle" hidden>
+	<div class="info-dialog">
+		<div class="info-head">
+			<div>
+				<span class="eyebrow">ABOUT</span>
+				<h2 id="packagerInfoTitle">About A2OS-PKGR</h2>
+			</div>
+			<button class="btn compact info-close" id="packagerInfoClose" type="button" title="Close info (Esc)" aria-label="Close info">× Close</button>
+		</div>
+		<div class="info-body" id="packagerInfoBody">
+			<p class="info-lead"><strong>A2OS-PKGR</strong> is the browser-based package builder for A2OS, the Apple II emulator runtime that runs in WebAssembly and supports Apple ][+, Unenhanced //e and Enhanced //e with optional A2VERA/RBL-A2/VERAQD, VidHD, Z80 SoftCard, Mockingboard, serial, mouse and storage cards. It turns a hardware and slot configuration into self-booting, shareable packages without cloud uploads or an installer.</p>
+			<section class="info-section">
+				<h3>What it does</h3>
+				<ul class="info-list">
+					<li><strong>Configures the machine:</strong> Apple ][+, Apple //e (Unenhanced) or Apple //e (Enhanced), memory/aux RAM size, slot cards (A2VERA / RBL-A2 / VERAQD, dual Mockingboard, VidHD, Z80 SoftCard, Apple Mouse II, Super Serial Card printer, SNES MAX, Disk II, Hard Disk Controller) and optional disk images.</li>
+					<li><strong>Packages the runtime:</strong> bundles the custom A2OS web runtime (wasm, UI, fonts), embedded ROMs, manifest, README and selected media into ready-to-run outputs. Every package also carries the project license/notice bundle (<code>LICENSE</code>, <code>NOTICE</code>, <code>SBOM.md</code>, <code>licenses/</code>). When the local repo <code>rom/</code> directory is absent (for example on GitHub Pages), the browser downloads the canonical ROMs online from RetroBIOS (SHA-256 verified; Corsfix proxy fallback).</li>
+					<li><strong>Builds every output locally:</strong> single-file <strong>HTML</strong> runtime, external-file <strong>ZIP</strong> package, animated <strong>GIF</strong> / static <strong>PNG</strong> + HTML polyglot covers (built-in templates or custom uploads), with an embedded or external <code>manifest.json</code> + README. ZIP outputs store the license bundle at the archive root; standalone HTML/GIF/PNG outputs embed it and expose it in the runtime Info dialog (F1 → <strong>License &amp; third-party notices</strong>).</li>
+					<li><strong>Keeps ZIP clean:</strong> the ZIP's <code>index.html</code> is only a small runtime shell referencing external <code>wasm/</code>, <code>ui/</code>, <code>rom/</code>, <code>fonts/</code>, <code>assets/</code> and <code>manifest.json</code> — wasm and disk images are never duplicated inside it. The ZIP includes <code>run.bat</code> / <code>run.sh</code> / <code>serve.js</code> launchers that start a temporary localhost HTTP server and open <code>index.html</code> automatically (Windows double-click <code>run.bat</code>; macOS/Linux <code>sh run.sh</code>). You can also serve the extracted folder over local HTTP (for example <code>python -m http.server</code>) and open <code>index.html</code>, or open it from <code>file://</code> where Chrome/Edge shows a one-time <strong>Choose package folder…</strong> button to load the raw external files without HTTP. Standalone HTML and GIF/PNG outputs remain self-contained and run directly from <code>file://</code>.</li>
+				</ul>
+			</section>
+			<section class="info-section">
+				<h3>How to use</h3>
+				<ol class="info-list">
+					<li><strong>Pick hardware &amp; slots:</strong> choose a Preset (Customize, Sample A2 Title, Sample A2 VidHD Title, Sample A2 CP/M Title, Sample A2VERA Title) or set Model, Memory and Slot Configuration manually. VERA slot 2/4, SNES MAX slot 1/4 and SoftCard slot 2/4 exclusivity is enforced automatically.</li>
+					<li><strong>Attach media &amp; name it:</strong> load ROMs only where needed and add disk images. Selecting <strong>Floppy Image D1</strong> or <strong>Hard Disk Image D1</strong> fills the highlighted Package Name from the filename stem; edit it or the optional title hotkey freely.</li>
+					<li><strong>Choose outputs &amp; options:</strong> in Package Creation Options select HTML/ZIP (default) and optionally GIF/PNG; pick built-in or custom cover images, optional custom HTML shell, ZIP asset embedding/compression, SDL version and default CPU speed.</li>
+					<li><strong>Create Package:</strong> press <strong>Create Package</strong>. The selected files are generated and downloaded automatically; the result card provides <strong>Download</strong> for every file and <strong>Launch</strong> for the HTML runtime, opening it in a new tab. GIF/PNG rows add <strong>VIEW</strong> to pop up the generated cover image, and the ZIP row adds <strong>VIEW</strong> to pop up an archive inspector with every entry plus text/image/binary previews (Esc or × Close dismisses it).</li>
+					<li><strong>Rebuild or reset:</strong> <strong>Restart</strong> clears the form. To generate packages in this page, serve the repository root over HTTP after running <code>node scripts/build-web.mjs --profile custom</code>: the Packager fetches <code>web/custom</code> and the files in <code>rom/</code> from your local server. Viewing the UI from <code>file://</code> works, but creation needs HTTP.</li>
+					<li><strong>Share the right output:</strong> send the standalone <strong>.html</strong> to friends for effortless click-and-play — they just open it and it boots itself; use the <strong>.gif</strong> or <strong>.png</strong> + HTML polyglot versions for tech-savvy friends by attaching them to email or embedding them on a website (they display as a cover image and work as a runtime once renamed/copied to <code>.html</code>); hand the <strong>.zip</strong> package to engineer/developer friends, who get the small external-file index plus raw manifest, README, license/notice bundle, ROMs, wasm, UI and assets for inspection or replacement — plus <code>run.bat</code> / <code>run.sh</code> launchers to start a temporary localhost server and open the browser automatically (manual HTTP serve or the one-time Choose package folder button also work). The license bundle travels with every output: at the ZIP root and embedded in single-file HTML/GIF/PNG packages (Info → License &amp; third-party notices).</li>
+				</ol>
+				<p class="info-note">Open this Info dialog anytime with the Info button or F1; close it with Esc, × Close or the backdrop. Every output carries the GPL-3.0-only project license and third-party notice/SBOM bundle; ROM and disk images remain the property of their respective copyright holders, so share only what you have the right to use. Review sidebar warnings for experimental backends such as SDL3, RAM2E persistence and Hard Disk Image D2.</p>
+			</section>
+			<section class="info-section info-credits-section">
+				<h3>Credits</h3>
+				<ul class="info-list info-credits-list">
+					<li><strong>anomixer</strong> — A2OS, A2OS-PKGR Packager Web UI, a2emu-vera fork and the A2VERA title collection.</li>
+					<li><strong>Chris Torrence (ct6502)</strong> — Apple2TS creator/maintainer; <strong>Lawrence Sanchez (@boredsenseless)</strong> and <strong>Michael Morrison (codebythepound)</strong> — Apple2TS contributors; <strong>anomixer</strong> — Apple2TS expansion cards (CP/M SoftCard, VidHD, Videx, RamWorks III), dynamic slot manager, multi-disk support and VERA optimizations.</li>
+					<li><strong>Tom Charlesworth, Michael O'Brien, Oliver Schmidt, Michael Pohoreski, Nick Westgate</strong> and contributors — AppleWin.</li>
+					<li><strong>Arthur Ferreira</strong> — Reinette II plus / puce6502 core (MIT).</li>
+					<li><strong>sandlbn and gianlucarenzi/a2emu-vera contributors</strong> — upstream a2emu-vera and VERA/VERAQD/RBL-A2 models.</li>
+					<li><strong>Aaron Giles</strong> and ymfm contributors — YM2151 FM synthesis core (BSD-3-Clause).</li>
+					<li><strong>Richard Garriott (Lord British)</strong> and the <strong>Origin Systems</strong> team — Ultima V: Warriors of Destiny (Sample A2 Title).</li>
+					<li><strong>Apple Computer, Inc.</strong> — Apple II platform, ROMs and firmware copyrights.</li>
+				</ul>
+			</section>
+		</div>
+	</div>
+</div>
+</div>
+
+<script src="packager-templates.js?v=20270101"></script>
+<script src="packager.js?v=20270101"></script>
+</body>
+</html>

@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A2OS-PKGR — Pack! Send! Play! All-in-one Apple II package builder</title>
+<meta name="description" content="A2OS-PKGR builds self-booting Apple II packages — standalone HTML, GIF/PNG + HTML polyglots, or clean external-file ZIPs — entirely in the browser. Apple ][+, //e, Enhanced //e, A2VERA/RBL-A2/VERAQD, VidHD SHR, Z80 SoftCard CP/M, dual Mockingboard, mouse, serial, Disk II and HD storage.">
+<link rel="canonical" href="https://anomixer.github.io/a2os-pkgr/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A2OS-PKGR — Pack! Send! Play!">
+<meta property="og:description" content="Package an Apple II emulator, ROMs, disk images and slot setup into one click-and-play HTML, GIF/PNG polyglot or external-file ZIP. Everything runs in your browser.">
+<meta property="og:url" content="https://anomixer.github.io/a2os-pkgr/">
+<meta property="og:image" content="https://anomixer.github.io/a2os-pkgr/assets/runtime-beverage.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070812">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+	<div class="wrap">
+		<a class="brand" href="./" aria-label="A2OS-PKGR home">
+			<img src="assets/logo.svg" alt="" width="34" height="34">
+			<span>A2OS <em>PKGR</em><small>All-in-one Apple II package builder</small></span>
+		</a>
+		<nav class="nav" aria-label="Page sections">
+			<a class="play" href="web/packager/index.html" target="_blank" rel="noopener noreferrer">Open Packager ↗</a>
+			<a href="#outputs">Outputs</a>
+			<a href="#showoff">Show-off</a>
+			<a href="#packager">Packager</a>
+			<a href="#gallery">Gallery</a>
+			<a href="#hardware">Hardware</a>
+			<a href="#presets">Presets</a>
+			<a href="#how">How</a>
+			<a class="gh" href="https://github.com/anomixer/a2os-pkgr" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+		</nav>
+	</div>
+</header>
+
+<main id="main">
+
+	<section class="hero">
+		<div class="wrap hero-grid">
+			<div class="hero-copy">
+				<p class="eyebrow"><span class="dot"></span>A2OS-PKGR · Apple ][+ · //e · Enhanced //e</p>
+				<h1><span class="pack">Pack!</span> <span class="send">Send!</span> <span class="play">Play!</span></h1>
+				<p class="lede">
+					<strong>A2OS-PKGR</strong> is the all-in-one <strong>Apple II emulator + disk image package builder</strong>.
+					Turn a machine setup, slot cards, ROMs and game disks into one self-booting
+					<strong>HTML</strong>, <strong>GIF/PNG + HTML polyglot</strong> or clean external-file
+					<strong>ZIP</strong>. Everything is assembled <strong>in your browser</strong> — no uploads,
+					no installer and no backend.
+				</p>
+				<div class="cta">
+					<a class="btn primary" href="web/packager/index.html" target="_blank" rel="noopener noreferrer">▶ Open Packager</a>
+					<a class="btn secondary" href="https://github.com/anomixer/a2os-pkgr" target="_blank" rel="noopener noreferrer">View source <span class="tag">GitHub</span></a>
+				</div>
+				<p class="hint">
+					Pick a preset, attach your own disk images, choose outputs and press <strong>Create Package</strong>.
+					On this GitHub Pages build, ROMs are fetched online from RetroBIOS with <code>SHA-256</code>
+					verification (Corsfix fallback). Download and share only media you have the right to use.
+				</p>
+				<ul class="hero-pills" aria-label="Quick facts">
+					<li><b>3</b> output families</li>
+					<li><b>40</b> entries per full ZIP</li>
+					<li><b>0</b> uploads</li>
+				</ul>
+			</div>
+
+			<figure class="hero-shot">
+				<img src="assets/runtime-beverage.png" alt="Actual browser capture of BEVERAGE running in an A2OS package: VERA theme-park launcher on the right and the Apple //e screen on the left" width="1515" height="821">
+				<figcaption><span>Live browser capture · BEVERAGE in A2OS</span><b>A2VERA · slot 2</b></figcaption>
+			</figure>
+		</div>
+	</section>
+
+	<hr class="rule">
+
+	<section id="outputs">
+		<div class="wrap">
+			<div class="section-head">
+				<p class="kicker">Choose how to hand it over</p>
+				<h2>One Apple II. Three ways to share it.</h2>
+				<p>
+					Every package starts from the same hardware + slot recipe. Pick the shell that fits the friend:
+					instant click-and-play, an image-first cover, or an inspectable external-file archive.
+				</p>
+			</div>
+
+			<div class="out-grid">
+				<article class="out-card html">
+					<div class="out-head"><span class="out-badge">01 · HTML</span><span class="out-size">.html</span></div>
+					<h3>Single-file click-and-play</h3>
+					<p>
+						Runtime, manifest, README, license bundle, ROMs, fonts and selected media all live in
+						one self-booting file. Double-click it (or drag it into a browser tab) and the machine
+						boots itself — works offline from <code>file://</code>, with no server.
+					</p>
+					<ul class="tags"><li>standalone</li><li>file://</li><li>auto-boot</li><li>offline</li><li>license bundle</li></ul>
+					<div class="out-actions">
+						<a class="btn mini" href="web/packager/index.html" target="_blank" rel="noopener noreferrer">Build an .html →</a>
+						<code class="out-file">&lt;name&gt;.html</code>
+					</div>
+				</article>
+
+				<article class="out-card image">
+					<div class="out-head"><span class="out-badge">02 · GIF / PNG</span><span class="out-size">polyglot</span></div>
+					<h3>Cover image + hidden runtime</h3>
+					<p>
+						A valid animated GIF or static PNG cover followed by the same standalone HTML runtime
+						(including the license bundle in Info). Email clients and web pages show the cover; copy
+						or rename it to <code>.html</code> and it boots the machine.
+					</p>
+					<ul class="tags"><li>email</li><li>website</li><li>image cover</li><li>polyglot</li></ul>
+					<div class="out-actions">
+						<a class="btn mini" href="web/packager/index.html" target="_blank" rel="noopener noreferrer">Build GIF / PNG →</a>
+						<code class="out-file">&lt;name&gt;.gif / .png</code>
+					</div>
+				</article>
+
+				<article class="out-card zip">
+					<div class="out-head"><span class="out-badge">03 · ZIP</span><span class="out-size">up to 40 entries</span></div>
+					<h3>External files, tiny shell</h3>
+					<p>
+						The ZIP's <code>index.html</code> is only a small runtime shell referencing raw
+						<code>manifest.json</code>, <code>README.txt</code>, the license/notice bundle
+						(<code>LICENSE</code>, <code>NOTICE</code>, <code>SBOM.md</code>, <code>licenses/</code>),
+						<code>rom/</code>, <code>wasm/</code>, <code>ui/</code>, <code>fonts/</code> and
+						<code>assets/</code> — wasm and disk images are never duplicated inside the HTML.
+						Includes <code>run.bat</code> / <code>run.sh</code> / <code>serve.js</code>: double-click
+						<code>run.bat</code> (Windows) or run <code>sh run.sh</code> (macOS/Linux) to auto-start a
+						temporary localhost server and open the browser.
+					</p>
+					<ul class="tags"><li>external files</li><li>license bundle</li><li>run.bat</li><li>run.sh</li><li>serve.js</li><li>engineers</li></ul>
+					<div class="out-actions">
+						<a class="btn mini" href="web/packager/index.html" target="_blank" rel="noopener noreferrer">Build a ZIP →</a>
+						<code class="out-file">&lt;name&gt;.zip</code>
+					</div>
+				</article>
+			</div>
+
+			<div class="proof-panel">
+				<div class="proof-copy">
+					<p class="kicker">Actual download set</p>
+					<h3>Four presets. Four formats.</h3>
+					<p>
+						BEVERAGE, U8Ultima, Zork2-CPM and TotalReplay generated side by side — each one
+						<code>.html</code>, <code>.gif</code>, <code>.png</code> and <code>.zip</code>, ready to
+						send or archive. The same package name drives every filename.
+					</p>
+				</div>
+				<figure class="proof-shot">
+					<img src="assets/output-files.png" alt="Windows Explorer showing generated A2OS packages: U8Ultima, Zork2-CPM, TotalReplay and BEVERAGE as .html, .gif, .png and .zip files" width="553" height="476" loading="lazy">
+					<figcaption>Generated in the browser · BEVERAGE · U8Ultima · Zork2-CPM · TotalReplay</figcaption>
+				</figure>
+			</div>
+		</div>
+	</section>
+
+	<hr class="rule">
+
+	<section id="showoff">
+		<div class="wrap">
+			<div class="section-head">
+				<p class="kicker">The show-off shell</p>
+				<h2>A GIF that boots. A PNG that plays.</h2>
+				<p>
+					This is the party trick: the file is a real animated GIF or static PNG on Slack, email,
+					a blog or a webpage — and the same bytes are the full A2OS runtime. Image decoders stop
+					at the cover; rename or copy the file to <code>.html</code> and the browser boots the machine.
+				</p>
+			</div>
+
+			<div class="showoff-grid">
+				<figure class="shot-card show-card">
+					<a href="assets/polyglot-gif.gif" target="_blank" rel="noopener" title="Open GIF cover">
+						<img src="assets/polyglot-gif.gif" alt="Built-in animated GIF cover reading Rename this .GIF to .HTML and Then open it in your browser to play" width="640" height="360" loading="lazy">
+					</a>
+					<figcaption><strong>Animated GIF cover</strong><span>3-frame loop · looks alive in chat and email</span></figcaption>
+				</figure>
+				<figure class="shot-card show-card">
+					<a href="assets/polyglot-png.png" target="_blank" rel="noopener" title="Open PNG cover">
+						<img src="assets/polyglot-png.png" alt="Built-in static PNG cover reading Rename this .PNG to .HTML and Then open it in your browser to play" width="640" height="360" loading="lazy">
+					</a>
+					<figcaption><strong>Static PNG cover</strong><span>same runtime appended · rename to .html → boot</span></figcaption>
+				</figure>
+				<div class="showoff-copy">
+					<p class="kicker">Why it works</p>
+					<h3>Image first. Machine underneath.</h3>
+					<ul class="show-list">
+						<li><b>Looks like a picture. Is a full machine.</b> GIF/PNG decoders stop at the image boundary; the browser skips the image prefix and executes the appended HTML runtime.</li>
+						<li><b>Share without a server.</b> Email clients, Slack and webpages show the cover normally; the recipient copies or renames the file to <code>.html</code> and plays offline from <code>file://</code>.</li>
+						<li><b>Built-in or custom.</b> Use the built-in GIF/PNG template or upload your own cover on Create File. Some image optimizers recompress or strip trailing data, so share the original file.</li>
+					</ul>
+					<div class="out-actions show-actions">
+						<a class="btn mini" href="web/packager/index.html" target="_blank" rel="noopener noreferrer">Make a GIF/PNG →</a>
+						<code class="out-file">&lt;name&gt;.gif / .png</code>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<hr class="rule">
+
+	<section id="packager">
+		<div class="wrap">
+			<div class="section-head">
+				<p class="kicker">Inside A2OS-PKGR</p>
+				<h2>A package builder that feels like a slot bay.</h2>
+				<p>
+					Pick a preset or wire the machine by hand, attach disks, watch the live package preview,
+					then choose outputs. The manifest records the full recipe so the recipient gets the exact setup.
+				</p>
+			</div>
+
+			<div class="shot-pair">
+				<figure class="shot-card">
+					<a href="assets/packager-top.png" target="_blank" rel="noopener" title="Open full Packager capture">
+						<img src="assets/packager-top.png" alt="A2OS-PKGR Packager UI showing the Hardware section, slot configuration and the live Package preview sidebar" width="1269" height="975" loading="lazy">
+					</a>
+					<figcaption><strong>01 · Hardware &amp; live preview</strong><span>Preset, model, memory and slots; the sidebar updates as you choose.</span></figcaption>
+				</figure>
+				<figure class="shot-card">
+					<a href="assets/packager-outputs.png" target="_blank" rel="noopener" title="Open full Packager outputs capture">
+						<img src="assets/packager-outputs.png" alt="A2OS-PKGR Create File section with GIF, PNG, HTML and ZIP targets, built-in template previews and ZIP archive options" width="1269" height="975" loading="lazy">
+					</a>
+					<figcaption><strong>02 · Create File</strong><span>GIF / PNG templates, optional HTML shell, ZIP embedding and compression.</span></figcaption>
+				</figure>
+			</div>
+
+			<div class="feat-grid">
+				<article class="feat feat-cyan">
+					<span class="tag">Preset-first setup</span>
+					<h3>Start from a classic title</h3>
+					<p>
+						Customize, Sample A2 Title, Sample A2 VidHD Title, Sample A2 CP/M Title and
+						Sample A2VERA Title cover Ultima V, Total Replay/Pitch Dark, CP/M + ZORK and BEVERAGE.
+						Any manual slot/model change returns to Customize while keeping your edits; the chosen
+						preset is written to <code>manifest.hardware.preset</code>.
+					</p>
+				</article>
+				<article class="feat feat-amber">
+					<span class="tag">Client-side packaging</span>
+					<h3>No uploads. No backend.</h3>
+					<p>
+						The browser fetches the custom A2OS runtime (wasm, UI, fonts), reads your disk assets and
+						assembles ZIP / HTML / GIF / PNG itself. GitHub Actions only builds the static Packager
+						and custom runtime; no package data ever reaches a server.
+					</p>
+				</article>
+				<article class="feat feat-pink">
+					<span class="tag">ROM integrity pipeline</span>
+					<h3>Local first, online verified.</h3>
+					<p>
+						Local development uses <code>rom/</code>. When hosted on GitHub Pages (no local ROMs),
+						the browser downloads the canonical Apple II firmware from RetroBIOS raw GitHub at a
+						pinned commit, extracts ZIP/slices, verifies every byte with <code>SHA-256</code>, and
+						caches it in memory. <strong>Corsfix</strong> is the CORS fallback; no ROMs are hosted here.
+					</p>
+				</article>
+				<article class="feat feat-green">
+					<span class="tag">Clean external ZIP</span>
+					<h3>Tiny index, inspectable parts.</h3>
+					<p>
+						ZIP <code>index.html</code> never duplicates wasm or disk-image bytes. The raw parts and
+						manifest stay editable for engineers; included <code>run.bat</code> / <code>run.sh</code>
+						launchers serve the extracted folder automatically, while a <code>file://</code> folder
+						picker (Chrome/Edge) works without HTTP.
+					</p>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<hr class="rule">
+
+	<section id="gallery">
+		<div class="wrap">
+			<div class="section-head">
+				<p class="kicker">Screenshots from running packages</p>
+				<h2>Four setups. One builder.</h2>
+				<p>
+					Every image below is a live browser capture of an A2OS package. Same shell, different
+					manifest recipe — the machine boots straight into the title or OS.
+				</p>
+			</div>
+
+			<div class="shot-grid gallery-grid">
+				<figure class="shot-card">
+					<a href="assets/runtime-ultima.png" target="_blank" rel="noopener" title="Open full Ultima capture">
+						<img src="assets/runtime-ultima.png" alt="U8Ultima running in an A2OS package, showing the Ultima V cover artwork on a VidHD Super Hi-Res screen" width="1179" height="849" loading="lazy">
+					</a>
+					<figcaption><strong>Ultima8bit — Ultima V</strong><span>A2 VidHD preset · Enhanced //e · 640×400 SHR</span></figcaption>
+				</figure>
+				<figure class="shot-card">
+					<a href="assets/runtime-totalreplay.png" target="_blank" rel="noopener" title="Open full Total Replay capture">
+						<img src="assets/runtime-totalreplay.png" alt="Total Replay running in an A2OS package, showing a colourful double hi-res cover and the text search prompt for 519 games" width="1179" height="822" loading="lazy">
+					</a>
+					<figcaption><strong>Total Replay — 519 games</strong><span>A2 VidHD preset · DHGR cover · Mockingboard</span></figcaption>
+				</figure>
+				<figure class="shot-card">
+					<a href="assets/runtime-zork.png" target="_blank" rel="noopener" title="Open full Zork II capture">
+						<img src="assets/runtime-zork.png" alt="Zork II running under CP/M 2.23 in an A2OS package, displaying a Z80 SoftCard system banner and directory listing" width="1179" height="822" loading="lazy">
+					</a>
+					<figcaption><strong>Zork II — CP/M 2.23</strong><span>A2 CP/M preset · Z80 SoftCard slot 2</span></figcaption>
+				</figure>
+			</div>
+
+			<p class="table-note">
+				<span>BEVERAGE is running in the hero capture above · <a href="https://anomixer.github.io/beverage/" target="_blank" rel="noopener">Visit the BEVERAGE landing page ↗</a></span>
+			</p>
+		</div>
+	</section>
+
+	<hr class="rule">
+
+	<section id="hardware">
+		<div class="wrap">
+			<div class="section-head">
+				<p class="kicker">The hardware matrix</p>
+				<h2>Apple II classics, modern cards, one manifest.</h2>
+				<p>
+					Every option below becomes emulator boot arguments, manifest entries and package notes.
+					Mixing cards that fight for the same slot is handled by the Packager's exclusivity rules.
+				</p>
+			</div>
+
+			<div class="spec-grid">
+				<article class="spec spec-cyan">
+					<span class="tag">Machines</span>
+					<h3>Apple ][+, //e &amp; Enhanced //e</h3>
+					<p>
+						Choose model, memory and aux RAM (64 KB up to 8 MB / RAM2E II). Enhanced //e gets the
+						65C02, SHR and full character ROM; II+ text uses bundled BMP fonts.
+					</p>
+					<ul class="tags"><li>6502 / 65C02</li><li>128 KB – 8 MB</li><li>RAM2E II</li><li>II+ fonts</li></ul>
+				</article>
+
+				<article class="spec spec-pink">
+					<span class="tag">VERA family</span>
+					<h3>A2VERA · RBL-A2 · VERAQD</h3>
+					<p>
+						Any VERA board in slot 2 or 4 (never both): VERA video, PSG + PCM audio, optional
+						YM2151 FM and SD-card image. RBL-A2 and VERAQD force YM2151 off; slot 5 stays free for mouse.
+					</p>
+					<ul class="tags"><li>slot 2 / 4</li><li>640×480 VERA</li><li>YM2151</li><li>SDCard</li><li>QuickDraw</li></ul>
+				</article>
+
+				<article class="spec spec-amber">
+					<span class="tag">VidHD SHR</span>
+					<h3>Super Hi-Res in slot 3</h3>
+					<p>
+						VidHD's 640×400 SHR mode with 16 colours per line — the reason Total Replay and Pitch Dark
+						artwork finally looks lush. Switchable renderer modes and IRQ options live in VERA details.
+					</p>
+					<ul class="tags"><li>slot 3</li><li>640×400</li><li>16 colours</li><li>SHR</li></ul>
+				</article>
+
+				<article class="spec spec-purple">
+					<span class="tag">Z80 SoftCard</span>
+					<h3>CP/M in slot 2 or 4</h3>
+					<p>
+						Full Z80 CPU on an Apple II slot card — roughly 2× 6502 speed. Boots Microsoft SoftCard
+						CP/M 2.23, shows the system banner and directory, and runs ZORK in the A2 CP/M preset.
+					</p>
+					<ul class="tags"><li>slot 2 / 4</li><li>Z80</li><li>CP/M 2.23</li><li>DIR + ZORK</li></ul>
+				</article>
+
+				<article class="spec spec-orange">
+					<span class="tag">Sound &amp; input</span>
+					<h3>Dual Mockingboard, mouse, printer</h3>
+					<p>
+						Two Mockingboard cards in slots 4+5 (four AY-3-8913, stereo), AppleMouse II in slot 5,
+						Super Serial Card printer in slot 1 with downloadable <code>.prn</code> capture, and SNES MAX
+						in slot 1/4 (mutually exclusive with SSC).
+					</p>
+					<ul class="tags"><li>Mockingboard ×2</li><li>AppleMouse II</li><li>SSC printer</li><li>SNES MAX</li></ul>
+				</article>
+
+				<article class="spec spec-green">
+					<span class="tag">Storage &amp; snapshots</span>
+					<h3>Disk II, HDC, Save/Load</h3>
+					<p>
+						Disk II in slot 6 with D1/D2 floppy images (<code>.dsk/.do/.po/.nib</code>), Hard Disk Controller
+						in slot 7 with HDV images, auto <code>--disk-ii off</code> on empty packages, and F2/F3
+						<code>.sav</code> snapshots with VERA + Mockingboard state.
+					</p>
+					<ul class="tags"><li>Disk II</li><li>HDC slot 7</li><li>.sav F2/F3</li><li>MEMFS</li></ul>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<hr class="rule">
+
+	<section id="presets">
+		<div class="wrap">
+			<div class="section-head">
+				<p class="kicker">The preset shelf</p>
+				<h2>Start from a classic title. Edit anything.</h2>
+				<p>
+					Presets are package recipes, not build profiles: they set model, memory, slots and VERA
+					options recorded in <code>manifest.hardware.preset</code>. The Packager reuses the custom A2OS
+					runtime for every package.
+				</p>
+			</div>
+
+			<div class="preset-grid">
+				<article class="preset preset-cyan">
+					<div class="preset-head"><span class="preset-name">Customize</span><code class="preset-id">custom</code></div>
+					<p>
+						Editable base setup: Enhanced //e, A2VERA slot 2, Mockingboard slot 4, Apple Mouse slot 5,
+						Disk II slot 6, Hard Disk Controller slot 7. Change any hardware, slot or VERA option freely.
+					</p>
+					<ul class="tags"><li>base</li><li>editable</li><li>Enhanced //e</li></ul>
+				</article>
+
+				<article class="preset preset-magenta">
+					<div class="preset-head"><span class="preset-name">Sample A2 Title</span><code class="preset-id">a2</code></div>
+					<p>
+						Ultima V example: Enhanced //e, no VERA, Mockingboard slots 4+5, Disk II slot 6, Hard Disk
+						Controller slot 7 with <code>Ultima V.hdv</code>.
+					</p>
+					<ul class="tags"><li>Ultima V</li><li>MB 4+5</li><li>HD boot</li></ul>
+				</article>
+
+				<article class="preset preset-amber">
+					<div class="preset-head"><span class="preset-name">Sample A2 VidHD Title</span><code class="preset-id">a2vidhd</code></div>
+					<p>
+						Total Replay / Pitch Dark SHR example: Enhanced //e, VidHD slot 3, SNES MAX slot 1,
+						Mockingboard slot 4, Apple Mouse slot 5, Disk II slot 6, HDC slot 7.
+					</p>
+					<ul class="tags"><li>Total Replay</li><li>Pitch Dark</li><li>VidHD SHR</li></ul>
+				</article>
+
+				<article class="preset preset-purple">
+					<div class="preset-head"><span class="preset-name">Sample A2 CP/M Title</span><code class="preset-id">a2cpm</code></div>
+					<p>
+						CP/M + ZORK example: Enhanced //e, Z80 SoftCard slot 2, slots 4/5 empty, Disk II slot 6,
+						Hard Disk Controller slot 7.
+					</p>
+					<ul class="tags"><li>CP/M 2.23</li><li>SoftCard</li><li>ZORK</li></ul>
+				</article>
+
+				<article class="preset preset-green">
+					<div class="preset-head"><span class="preset-name">Sample A2VERA Title</span><code class="preset-id">a2vera</code></div>
+					<p>
+						BEVERAGE example: Enhanced //e, VERA slot 2, slot 4 empty, Apple Mouse slot 5, Disk II slot 6,
+						Hard Disk Controller slot 7 — the theme-park launcher in the hero capture.
+					</p>
+					<ul class="tags"><li>BEVERAGE</li><li>A2VERA</li><li>Theme Park</li></ul>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<hr class="rule">
+
+	<section id="how">
+		<div class="wrap">
+			<div class="section-head">
+				<p class="kicker">Pack → Send → Play</p>
+				<h2>From disk image to shareable package.</h2>
+				<p>
+					No installer, no cloud upload and no emulator setup for the recipient. Four steps in the
+					browser and the files land in your Downloads folder.
+				</p>
+			</div>
+
+			<div class="steps">
+				<article class="step">
+					<span class="step-num">01</span>
+					<h3>Choose hardware</h3>
+					<p>Pick a preset or set model, memory, slots and VERA options manually. Slot exclusivity and card warnings update live; the sidebar previews the resulting package.</p>
+				</article>
+				<article class="step">
+					<span class="step-num">02</span>
+					<h3>Attach media &amp; name it</h3>
+					<p>Add your own floppy or HD images where the setup needs them. Selecting Floppy Image D1 or Hard Disk Image D1 fills the highlighted Package Name from its filename stem; optional hotkey text goes to the footer.</p>
+				</article>
+				<article class="step">
+					<span class="step-num">03</span>
+					<h3>Choose outputs</h3>
+					<p>HTML + ZIP are on by default; add GIF / PNG covers, built-in or custom. Pick cover templates, custom HTML shell if desired, ZIP embedding/compression, SDL version and default CPU speed.</p>
+				</article>
+				<article class="step">
+					<span class="step-num">04</span>
+					<h3>Create &amp; share</h3>
+					<p>Press Create Package. Every selected file downloads and appears in the result card with Download and HTML Launch actions; GIF/PNG VIEW pops up the generated cover, and ZIP VIEW opens an inspector of every archive entry. .html goes to friends for click-and-play, GIF/PNG to email or web, ZIP to engineer friends with run.bat / run.sh.</p>
+				</article>
+			</div>
+
+			<div class="how-cta">
+				<div>
+					<p class="kicker">Ready to pack?</p>
+					<h3>Open the Packager. Pick a preset. Play.</h3>
+				</div>
+				<div class="cta">
+					<a class="btn primary" href="web/packager/index.html" target="_blank" rel="noopener noreferrer">▶ Open Packager</a>
+					<a class="btn secondary" href="https://github.com/anomixer/a2os-pkgr" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+				</div>
+			</div>
+
+			<p class="legal-note">
+				<strong>ROMs:</strong> no Apple ROMs are hosted in this repository or Pages artifact. Local builds use
+				<code>rom/</code> when present; hosted creation fetches canonical firmware from RetroBIOS at a pinned
+				commit with <code>SHA-256</code> validation and Corsfix fallback. <strong>Copyright:</strong> Apple ROMs,
+				disk images and commercial games remain the property of their respective rights holders — use and
+				share only media you have the right to use. <strong>License bundle:</strong> every generated package
+				carries <code>LICENSE</code> (GPL-3.0-only), <code>NOTICE</code>, <code>SBOM.md</code> and the full
+				<code>licenses/</code> texts: at the ZIP root, and embedded in single-file HTML/GIF/PNG outputs for
+				the runtime Info dialog (F1 → License &amp; third-party notices).
+			</p>
+		</div>
+	</section>
+
+</main>
+
+<footer class="site-footer">
+	<div class="wrap footer-grid">
+		<div>
+			<a class="brand" href="./" aria-label="A2OS-PKGR home">
+				<img src="assets/logo.svg" alt="" width="34" height="34">
+				<span>A2OS <em>PKGR</em><small>Pack! Send! Play!</small></span>
+			</a>
+			<p class="footer-note">
+				All-in-one Apple II emulator + disk image package builder. Browser packaging, static GitHub Pages,
+				no uploads, no installer.
+			</p>
+		</div>
+		<div class="footer-links">
+			<a href="web/packager/index.html" target="_blank" rel="noopener noreferrer">Open Packager ↗</a>
+			<a href="https://github.com/anomixer/a2os-pkgr" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+			<a href="https://github.com/anomixer/a2os-pkgr#readme" target="_blank" rel="noopener noreferrer">Documentation ↗</a>
+			<a href="https://github.com/anomixer/a2os-pkgr/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GPL-3.0 License ↗</a>
+			<a href="https://github.com/anomixer/a2os-pkgr/blob/main/SBOM.md" target="_blank" rel="noopener noreferrer">Third-Party Notices / SBOM ↗</a>
+			<a href="https://anomixer.github.io/beverage/" target="_blank" rel="noopener noreferrer">BEVERAGE ↗</a>
+			<a href="https://anomixer.github.io/veramusic/" target="_blank" rel="noopener noreferrer">VERA Music ↗</a>
+		</div>
+	</div>
+	<div class="wrap footer-bottom">
+		<span>© 2027 anomixer · A2OS-PKGR · GPL-3.0-only · Pack! Send! Play!</span>
+		<span>Runtime credits: Apple2TS, AppleWin, Reinette II plus / puce6502, a2emu-vera, ymfm · RetroBIOS ROM mirrors</span>
+	</div>
+</footer>
+</body>
+</html>

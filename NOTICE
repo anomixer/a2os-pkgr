@@ -1,0 +1,21 @@
+A2OS-PKGR
+Copyright (C) 2027 anomixer and A2OS-PKGR contributors.
+
+SPDX-License-Identifier: GPL-3.0-only
+
+A2OS-PKGR is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, version 3 of the License.
+
+This program is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License along with
+this program. If not, see <https://www.gnu.org/licenses/>.
+
+The full project license text is in LICENSE. Third-party source components
+remain under their own licenses and attribution; see SBOM.md and licenses/.
+Apple ROMs, Apple firmware, game disk images, commercial games, and the
+third-party demonstration screenshots under pages/assets/ are not covered by
+this project's license and are not redistributed as part of this repository.

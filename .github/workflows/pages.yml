@@ -1,0 +1,72 @@
+name: Deploy A2OS-PKGR to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Emscripten SDK
+        run: |
+          git clone --depth 1 https://github.com/emscripten-core/emsdk.git "$HOME/emsdk"
+          cd "$HOME/emsdk"
+          ./emsdk install latest
+          ./emsdk activate latest
+          ./upstream/emscripten/emcc --version
+
+      - name: Build custom A2OS runtime
+        run: node scripts/build-web.mjs --profile custom
+
+      - name: Prepare Pages artifact
+        run: |
+          rm -rf site
+          mkdir -p site
+          cp -R pages/. site/
+          cp LICENSE NOTICE SBOM.md site/
+          mkdir -p site/licenses site/web/packager site/web/custom
+          cp -R licenses/. site/licenses/
+          cp web/a2web-ui.css site/web/a2web-ui.css
+          cp -R web/packager/. site/web/packager/
+          cp -R web/custom/. site/web/custom/
+          touch site/.nojekyll
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
